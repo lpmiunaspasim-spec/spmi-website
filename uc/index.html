@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#780d19">
+  <meta name="description" content="Portal Sistem Penjaminan Mutu Internal Universitas Nasional PASIM sedang dalam pengembangan.">
+  <title>SPMI Universitas Nasional PASIM | Sedang Dalam Pengembangan</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #790d1b;
+      --maroon-dark: #520813;
+      --maroon-soft: #a72b3a;
+      --gold: #f4bd38;
+      --ink: #25242a;
+      --muted: #6b6870;
+      --cream: #fffafb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+    .topbar {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid #f0dce0;
+      position: relative;
+      z-index: 5;
+    }
+    .brand-mark {
+      width: 54px; height: 54px; object-fit: contain;
+    }
+    .brand-name {
+      color: var(--maroon);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.5px;
+    }
+    .brand-divider { width: 1px; height: 44px; background: #d9b6bc; }
+    .spmi-name { color: var(--maroon); line-height: 1.05; }
+    .nav-link {
+      color: #40363a; font-weight: 600; font-size: .91rem;
+      padding: .7rem 1rem !important; border-radius: 50px;
+    }
+    .nav-link:hover, .nav-link.active { color: white; background: var(--maroon); }
+    .hero {
+      min-height: 560px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(255,250,251,.99) 0%, rgba(255,250,251,.96) 37%, rgba(255,250,251,.12) 68%), url("assets/gedung-pasim.jpg") center right/cover no-repeat;
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; left: -170px; top: -220px;
+      width: 560px; height: 560px; border-radius: 50%;
+      border: 1px solid rgba(121,13,27,.13);
+      box-shadow: 0 0 0 35px rgba(121,13,27,.025), 0 0 0 75px rgba(121,13,27,.02);
+    }
+    .hero-content { padding-top: 45px; padding-bottom: 55px; max-width: 650px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      color: var(--maroon); font-size: .78rem; font-weight: 800;
+      letter-spacing: 1.7px; text-transform: uppercase;
+      background: #f9e9ec; border-radius: 50px; padding: .55rem .9rem;
+    }
+    .hero h1 {
+      color: var(--maroon-dark); font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      line-height: 1.04; letter-spacing: -2px; margin: 1.2rem 0;
+    }
+    .hero p { color: #51494c; max-width: 540px; font-size: 1.08rem; line-height: 1.8; }
+    .btn-maroon {
+      background: var(--maroon); color: #fff; border: 1px solid var(--maroon);
+      border-radius: 50px; padding: .85rem 1.35rem; font-weight: 700;
+      box-shadow: 0 8px 20px rgba(121,13,27,.16); transition: .25s ease;
+    }
+    .btn-maroon:hover { background: var(--maroon-dark); color: #fff; transform: translateY(-3px); }
+    .btn-outline-maroon {
+      color: var(--maroon); border: 1px solid var(--maroon); border-radius: 50px;
+      padding: .85rem 1.35rem; font-weight: 700;
+    }
+    .btn-outline-maroon:hover { background: var(--maroon); color: #fff; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: white; color: var(--maroon); padding: .55rem .9rem;
+      border-radius: 12px; box-shadow: 0 8px 25px rgba(60,20,25,.1);
+      font-size: .82rem; font-weight: 700;
+    }
+    .section-kicker { color: var(--maroon-soft); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; font-size: .75rem; }
+    .section-title { color: var(--maroon-dark); font-weight: 800; letter-spacing: -.8px; }
+    .intro-section { padding: 78px 0 65px; }
+    .intro-card {
+      height: 100%; border: 1px solid #f1dfe2; border-radius: 22px;
+      background: white; padding: 28px; box-shadow: 0 12px 35px rgba(75,20,30,.055);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .intro-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(75,20,30,.1); }
+    .icon-bubble {
+      width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center;
+      background: #f9e9ec; color: var(--maroon); font-size: 1.45rem; margin-bottom: 18px;
+    }
+    .progress-wrap {
+      background: #fff5f6; border: 1px solid #f2d9de; border-radius: 24px;
+      padding: 34px; position: relative; overflow: hidden;
+    }
+    .progress { height: 13px; border-radius: 20px; background: #eadde0; }
+    .progress-bar {
+      background: linear-gradient(90deg, var(--maroon-dark), #b73749);
+      border-radius: 20px; width: 0; transition: width 1.8s ease;
+    }
+    .mini-feature { display: flex; align-items: center; gap: 13px; }
+    .mini-feature i {
+      flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; background: white; color: var(--maroon); font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(121,13,27,.08);
+    }
+    .photo-card {
+      overflow: hidden; border-radius: 20px; border: 1px solid #f0dfe2;
+      background: white; box-shadow: 0 12px 30px rgba(60,20,25,.07);
+      height: 100%;
+    }
+    .photo-card img { width: 100%; height: 205px; object-fit: cover; transition: transform .6s ease; }
+    .photo-card:hover img { transform: scale(1.06); }
+    .photo-card .body { padding: 20px; }
+    .support-img { border-radius: 22px; width: 100%; height: 300px; object-fit: cover; box-shadow: 0 15px 35px rgba(60,20,25,.12); }
+    .contact-band {
+      background: linear-gradient(120deg, var(--maroon-dark), var(--maroon) 65%, #9b2434);
+      color: white; border-radius: 24px; padding: 32px;
+    }
+    footer { background: #4f0711; color: rgba(255,255,255,.85); }
+    footer a { color: rgba(255,255,255,.85); }
+    footer a:hover { color: var(--gold); }
+    .footer-logo { width: 48px; height: 48px; object-fit: contain; filter: brightness(0) invert(1); }
+    .float { animation: float 4s ease-in-out infinite; }
+    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: #20a66a; display: inline-block; box-shadow: 0 0 0 0 rgba(32,166,106,.5); animation: pulse 1.8s infinite; }
+    .fade-up { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(32,166,106,.45); } 70% { box-shadow: 0 0 0 10px rgba(32,166,106,0); } 100% { box-shadow: 0 0 0 0 rgba(32,166,106,0); } }
+    @media (max-width: 991px) {
+      .hero { background: linear-gradient(90deg, rgba(255,250,251,.97), rgba(255,250,251,.82)), url("assets/gedung-pasim.jpg") center/cover no-repeat; min-height: auto; }
+      .hero-content { padding-top: 85px; padding-bottom: 85px; }
+      .navbar-collapse { padding: 12px 0 18px; }
+    }
+    @media (max-width: 575px) {
+      .brand-mark { width: 43px; height: 43px; }
+      .brand-name { font-size: .88rem; }
+      .spmi-name { font-size: .82rem !important; }
+      .brand-divider { height: 36px; }
+      .hero h1 { letter-spacing: -1px; }
+      .progress-wrap { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="#">
+          <img src="assets/logo-pasim.png" class="brand-mark" alt="Logo Universitas Nasional PASIM">
+          <span class="brand-name">Universitas<br>Nasional PASIM</span>
+          <span class="brand-divider mx-2"></span>
+          <span class="spmi-name fw-bold">SPMI<br><small class="fw-medium">Sistem Penjaminan<br>Mutu Internal</small></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tentang">Tentang SPMI</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pengembangan">Pengembangan</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge fade-up"><span class="pulse-dot"></span> Portal resmi SPMI Universitas Nasional PASIM</div>
+          <div class="eyebrow mt-4 fade-up"><i class="bi bi-tools"></i> Kami sedang berbenah</div>
+          <h1 class="fade-up">Halaman Website<br><span class="text-danger-emphasis">Sedang Dalam<br>Pengembangan</span></h1>
+          <p class="fade-up">Kami sedang melakukan pembaruan dan pengembangan portal Sistem Penjaminan Mutu Internal untuk menghadirkan informasi yang lebih lengkap, transparan, dan mudah diakses.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4 fade-up">
+            <a href="#tentang" class="btn btn-maroon"><i class="bi bi-info-circle me-2"></i>Mengenal SPMI</a>
+            <a href="#kontak" class="btn btn-outline-maroon">Hubungi LPMI <i class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+          <div class="mt-4 text-secondary small fade-up"><i class="bi bi-clock-history me-2"></i>Terima kasih atas kesabaran dan kunjungan Anda.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status / progress -->
+    <section class="container py-5" id="pengembangan">
+      <div class="progress-wrap fade-up">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="section-kicker mb-2">Informasi pengembangan</div>
+            <h2 class="section-title mb-2">Pengembangan Berlangsung</h2>
+            <p class="text-secondary mb-4">Kami berkomitmen untuk terus meningkatkan kualitas layanan informasi SPMI demi mendukung budaya mutu di Universitas Nasional PASIM.</p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold small">Progres pengembangan</span>
+              <span class="fw-bold" style="color:var(--maroon)">Dalam proses</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Ilustrasi progres pengembangan" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <small class="text-secondary d-block mt-2">Persentase progres tidak ditampilkan agar informasi tetap akurat hingga diumumkan secara resmi.</small>
+          </div>
+          <div class="col-lg-5 text-center">
+            <img src="assets/ilustrasi-pengembangan.jpg" class="support-img float" alt="Ilustrasi proses pengembangan website">
+          </div>
+        </div>
+        <div class="row g-4 mt-3">
+          <div class="col-6 col-md-3"><div class="mini-feature"><i class="bi bi-journal-bookmark"></i><span class="small fw-semibold">Informasi mutu lebih lengkap</span></div></div>
+          <div class="col-6 col-md-3"><div class="mini-feature"><i class="bi bi-shield-check"></i><span class="small fw-semibold">Transparansi layanan</span></div></div>
+          <div class="col-6 col-md-3"><div class="mini-feature"><i class="bi bi-graph-up-arrow"></i><span class="small fw-semibold">Peningkatan kualitas</span></div></div>
+          <div class="col-6 col-md-3"><div class="mini-feature"><i class="bi bi-mortarboard"></i><span class="small fw-semibold">Budaya mutu berkelanjutan</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="intro-section bg-light" id="tentang">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 fade-up">
+            <div class="section-kicker mb-2">Tentang SPMI</div>
+            <h2 class="section-title display-6 mb-3">Membangun budaya mutu bersama</h2>
+            <p class="text-secondary lh-lg">Sistem Penjaminan Mutu Internal (SPMI) merupakan kegiatan sistemik untuk menjamin dan meningkatkan mutu pendidikan tinggi secara berencana dan berkelanjutan. Melalui SPMI, seluruh unsur perguruan tinggi berperan dalam membangun budaya mutu.</p>
+            <div class="d-flex gap-3 align-items-start mt-4">
+              <div class="icon-bubble flex-shrink-0 mb-0"><i class="bi bi-arrow-repeat"></i></div>
+              <div><h6 class="fw-bold mb-1">Siklus PPEPP</h6><p class="text-secondary small mb-0">Penetapan, Pelaksanaan, Evaluasi, Pengendalian, dan Peningkatan standar pendidikan tinggi.</p></div>
+            </div>
+          </div>
+          <div class="col-lg-6 fade-up">
+            <img src="assets/gedung-pasim.jpg" class="support-img" alt="Gedung Universitas Nasional PASIM">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supporting highlights -->
+    <section class="container py-5">
+      <div class="text-center mb-4 fade-up">
+        <div class="section-kicker mb-2">Yang sedang kami siapkan</div>
+        <h2 class="section-title">Informasi mutu dalam satu portal</h2>
+        <p class="text-secondary">Portal SPMI akan dikembangkan untuk memudahkan akses informasi publik.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 fade-up">
+          <article class="intro-card">
+            <div class="icon-bubble"><i class="bi bi-file-earmark-text"></i></div>
+            <h5 class="fw-bold">Dokumen Mutu</h5>
+            <p class="text-secondary small mb-0">Akses kebijakan, manual, standar, formulir, dan pedoman mutu yang telah ditetapkan untuk dipublikasikan.</p>
+          </article>
+        </div>
+        <div class="col-md-4 fade-up">
+          <article class="intro-card">
+            <div class="icon-bubble"><i class="bi bi-diagram-3"></i></div>
+            <h5 class="fw-bold">Implementasi PPEPP</h5>
+            <p class="text-secondary small mb-0">Informasi mengenai proses penetapan, pelaksanaan, evaluasi, pengendalian, dan peningkatan mutu.</p>
+          </article>
+        </div>
+        <div class="col-md-4 fade-up">
+          <article class="intro-card">
+            <div class="icon-bubble"><i class="bi bi-bar-chart-line"></i></div>
+            <h5 class="fw-bold">Capaian dan Informasi Mutu</h5>
+            <p class="text-secondary small mb-0">Publikasi berita, kegiatan penjaminan mutu, capaian, dan informasi yang relevan bagi pemangku kepentingan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="container pb-5" id="kontak">
+      <div class="contact-band fade-up">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="text-uppercase small fw-bold opacity-75 mb-2">Butuh informasi lebih lanjut?</div>
+            <h2 class="fw-bold mb-2">Silakan hubungi LPMI</h2>
+            <p class="mb-0 opacity-75">Untuk pertanyaan mengenai penjaminan mutu internal Universitas Nasional PASIM, silakan menghubungi unit terkait.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-light rounded-pill fw-bold px-4 py-3" href="mailto:info@unpasim.ac.id"><i class="bi bi-envelope me-2"></i>Email LPMI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="assets/logo-pasim.png" class="footer-logo" alt="Logo PASIM">
+            <div class="fw-bold fs-5 lh-sm">Universitas<br>Nasional PASIM</div>
+          </div>
+          <p class="small opacity-75 mb-0">“Unggul dalam Mutu, Berdaya untuk Negeri.”</p>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="fw-bold mb-3">Informasi Kontak</h6>
+          <p class="small mb-2"><i class="bi bi-geo-alt me-2"></i>Alamat kampus Universitas Nasional PASIM</p>
+          <p class="small mb-2"><i class="bi bi-envelope me-2"></i>info@unpasim.ac.id</p>
+          <p class="small mb-0"><i class="bi bi-globe me-2"></i>Website Universitas Nasional PASIM</p>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="fw-bold mb-3">Tautan</h6>
+          <div class="d-flex flex-wrap gap-3 small">
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang SPMI</a>
+            <a href="#pengembangan">Pengembangan</a>
+            <a href="#kontak">Kontak</a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-light opacity-25">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small opacity-75">
+        <span>© <span id="year"></span> Universitas Nasional PASIM. Hak Cipta Dilindungi.</span>
+        <span>Sistem Penjaminan Mutu Internal — Bersama Membangun Budaya Mutu</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Tahun footer otomatis
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Animasi elemen saat masuk viewport
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".fade-up").forEach((element, index) => {
+      element.style.transitionDelay = `${Math.min(index % 4, 3) * 90}ms`;
+      observer.observe(element);
+    });
+
+    // Animasi progress dekoratif (bukan persentase progres proyek sebenarnya)
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("progressBar").style.width = "65%";
+      }, 450);
+    });
+  </script>
+</body>
+</html>

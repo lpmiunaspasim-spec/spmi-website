@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#790d1b">
+<title>SPMI Universitas Nasional PASIM | Sedang Dalam Pengembangan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#790d1b;--dark:#510711;--rose:#fff3f5;--gold:#f4bd38}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#29252a;overflow-x:hidden}
+header{background:#fff;border-bottom:1px solid #ead4d8}
+.logo{width:58px;height:58px;object-fit:contain}.brand{color:var(--maroon);font-weight:800;line-height:1.08}
+.divider{height:45px;width:1px;background:#d8b5bb}.spmi{color:var(--maroon);line-height:1.05}
+.hero{min-height:540px;display:flex;align-items:center;position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(255,250,251,.99) 0%,rgba(255,250,251,.96) 39%,rgba(255,250,251,.28) 67%,rgba(255,250,251,.02)),url('assets/gedung-dan-pengembangan.jpg') center right/cover no-repeat;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:550px;height:550px;left:-300px;top:-220px;border:1px solid #790d1b22;border-radius:50%;box-shadow:0 0 0 35px #790d1b08,0 0 0 75px #790d1b05}
+.content{max-width:650px;padding:65px 0}.eyebrow{display:inline-block;background:#f7e5e9;color:var(--maroon);padding:9px 15px;border-radius:30px;font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(2.7rem,5.5vw,4.8rem);line-height:1.02;letter-spacing:-2px;font-weight:800;color:var(--dark);margin:22px 0 18px}
+.copy{max-width:570px;color:#51494c;font-size:1.08rem;line-height:1.75}
+.btn-maroon{display:inline-block;background:var(--maroon);color:white;border-radius:40px;padding:12px 22px;font-weight:700;text-decoration:none;transition:.25s}.btn-maroon:hover{background:var(--dark);color:white;transform:translateY(-3px)}
+.status{padding:34px 0 42px;background:linear-gradient(#fff,#fff8f9)}
+.panel{max-width:850px;margin:auto;background:white;border:1px solid #f0d9de;border-radius:22px;padding:25px 30px;box-shadow:0 12px 32px #56081417}
+.panel h2{color:var(--maroon);font-weight:800}.progress{height:14px;border-radius:30px;background:#eadde0}.progress-bar{width:0;background:repeating-linear-gradient(135deg,#790d1b 0 12px,#922033 12px 24px);transition:width 1.6s ease}
+.feature{height:100%;text-align:center;padding:22px 12px;border-radius:18px;background:#fff;border:1px solid #f1e0e3;box-shadow:0 7px 22px #5608140b;transition:.3s}.feature:hover{transform:translateY(-7px);box-shadow:0 13px 26px #56081418}
+.ico{width:54px;height:54px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;background:#f9e8eb;color:var(--maroon);font-size:1.45rem}.feature h3{font-size:.96rem;font-weight:700;margin:0}
+footer{background:linear-gradient(110deg,#510711,#790d1b 65%,#8d1b2c);color:white;padding:28px 0 0}.footer-logo{width:52px;height:52px;object-fit:contain;filter:brightness(0) invert(1)}footer a{color:white;text-decoration:none}footer a:hover{color:var(--gold)}.bottom{border-top:1px solid #ffffff40;margin-top:23px;padding:14px 0}
+.fade{animation:up .8s both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#20a66a;margin-right:7px;animation:pulse 1.8s infinite}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #20a66a70}70%{box-shadow:0 0 0 10px #20a66a00}100%{box-shadow:0 0 0 0 #20a66a00}}
+@media(max-width:991px){.hero{background:linear-gradient(90deg,#fffbfcf5,#fffbfcd9),url('assets/gedung-dan-pengembangan.jpg') center/cover}.content{padding:75px 0}}
+@media(max-width:575px){.logo{width:44px;height:44px}.brand{font-size:.85rem}.spmi{font-size:.82rem!important}.divider{height:38px}h1{letter-spacing:-1px}.panel{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="py-3">
+ <div class="container d-flex align-items-center justify-content-between gap-3">
+  <div class="d-flex align-items-center gap-2">
+   <img src="assets/logo-pasim.png" class="logo" alt="Logo Universitas Nasional PASIM">
+   <span class="brand">Universitas<br>Nasional PASIM</span><span class="divider mx-2"></span>
+   <span class="spmi fw-bold">SPMI<br><small class="fw-medium">Sistem Penjaminan<br>Mutu Internal</small></span>
+  </div>
+  <div class="d-none d-md-block fw-semibold small" style="color:var(--maroon)">Bersama Membangun Budaya Mutu</div>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div class="container"><div class="content">
+   <div class="eyebrow fade"><span class="pulse"></span> Website SPMI Universitas Nasional PASIM</div>
+   <h1 class="fade d1">Sedang Dalam<br><span>Pengembangan</span></h1>
+   <p class="copy fade d2">Kami sedang melakukan pembaruan dan penyempurnaan website untuk memberikan informasi yang lebih baik tentang Sistem Penjaminan Mutu Internal (SPMI).</p>
+   <p class="fw-semibold fst-italic fade d2" style="color:var(--maroon)">Terima kasih atas pengertian dan kunjungan Anda.</p>
+  </div></div>
+ </section>
+ <section class="status">
+  <div class="container">
+   <div class="panel fade d2">
+    <div class="text-center mb-3"><div class="small text-uppercase fw-bold mb-1" style="letter-spacing:1.5px;color:#a52a3a">Status website</div>
+     <h2 class="h3 mb-1">Pengembangan Berlangsung</h2>
+     <p class="text-secondary mb-0">Kami sedang menyiapkan portal informasi SPMI yang lebih lengkap dan mudah diakses.</p>
+    </div>
+    <div class="d-flex justify-content-between small fw-bold mb-2"><span>Progres pengembangan</span><span style="color:var(--maroon)">70%</span></div>
+    <div class="progress" role="progressbar" aria-label="Progres pengembangan" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="bar"></div></div>
+    <div class="text-center small text-secondary mt-2">Informasi akan diperbarui setelah website siap digunakan.</div>
+   </div>
+   <div class="row g-3 g-lg-4 mt-3">
+    <div class="col-6 col-lg-3 fade"><div class="feature"><div class="ico"><i class="bi bi-clock-history"></i></div><h3>Pembaruan Informasi</h3></div></div>
+    <div class="col-6 col-lg-3 fade d1"><div class="feature"><div class="ico"><i class="bi bi-shield-check"></i></div><h3>Peningkatan Layanan</h3></div></div>
+    <div class="col-6 col-lg-3 fade d2"><div class="feature"><div class="ico"><i class="bi bi-journal-richtext"></i></div><h3>Informasi Lebih Lengkap</h3></div></div>
+    <div class="col-6 col-lg-3 fade d3"><div class="feature"><div class="ico"><i class="bi bi-handshake"></i></div><h3>Mutu Pendidikan Lebih Baik</h3></div></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="container"><div class="row align-items-center gy-4">
+  <div class="col-md-4"><div class="d-flex align-items-center gap-3"><img src="assets/logo-pasim.png" class="footer-logo" alt=""><div class="fw-bold fs-5 lh-sm">Universitas<br>Nasional PASIM</div></div><div class="small fst-italic mt-3 opacity-75">“Get Inspiration, Do With Motivation Create Successfully”</div></div>
+  <div class="col-md-4"><h2 class="h6 fw-bold">Kontak LPMI</h2><div class="small mb-2"><i class="bi bi-geo-alt-fill me-2"></i>Jalan Dakota No.8a Sukaraja Bandung</div><div class="small mb-2"><i class="bi bi-telephone-fill me-2"></i>(08212212234)</div><div class="small"><i class="bi bi-envelope-fill me-2"></i><a href="mailto:info@unpasim.ac.id">info@pasim.ac.id</a></div></div>
+  <div class="col-md-4"><h2 class="h6 fw-bold">Ikuti Kami</h2><div class="d-flex gap-3 fs-4"><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></div></div>
+ </div><div class="bottom d-flex flex-column flex-md-row justify-content-between gap-2 small"><span>© <span id="year"></span> Universitas Nasional PASIM. All Rights Reserved.</span><span>SPMI | Bersama Membangun Budaya Mutu</span></div></div>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('bar').style.width='70%',300));
+</script>
+</body>
+</html>
